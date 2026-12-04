@@ -7,15 +7,19 @@ pool:
 steps:
 
 - task: Docker@2
-  displayName: Build Frontend
+  displayName: Build and Push Frontend
   inputs:
-    command: build
-    Dockerfile: frontend/Dockerfile
+    containerRegistry: acr-service-connection
     repository: frontend
+    command: buildAndPush
+    Dockerfile: frontend/Dockerfile
+    tags: latest
 
 - task: Docker@2
-  displayName: Build Backend
+  displayName: Build and Push Backend
   inputs:
-    command: build
-    Dockerfile: backend/Dockerfile
+    containerRegistry: acr-service-connection
     repository: backend
+    command: buildAndPush
+    Dockerfile: backend/Dockerfile
+    tags: latest
