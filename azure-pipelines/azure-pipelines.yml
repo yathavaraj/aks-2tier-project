@@ -5,7 +5,17 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-- script: |
-    echo "Azure DevOps Connected Successfully"
-    kubectl version --client
-  displayName: "Validation"
+
+- task: Docker@2
+  displayName: Build Frontend
+  inputs:
+    command: build
+    Dockerfile: frontend/Dockerfile
+    repository: frontend
+
+- task: Docker@2
+  displayName: Build Backend
+  inputs:
+    command: build
+    Dockerfile: backend/Dockerfile
+    repository: backend
