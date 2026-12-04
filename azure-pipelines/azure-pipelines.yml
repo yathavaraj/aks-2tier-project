@@ -1,0 +1,11 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: |
+    echo "Azure DevOps Connected Successfully"
+    kubectl version --client
+  displayName: "Validation"
